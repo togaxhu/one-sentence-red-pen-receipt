@@ -49,8 +49,11 @@ def validate(text):
         raise ValueError("score must be out of 100")
     if int(match.group("number")) <= 0:
         raise ValueError("lesson number must be positive")
-    if len(match.group("lesson").split()) < 8:
+    lesson = match.group("lesson")
+    if len(lesson.split()) < 8:
         raise ValueError("lesson must be one full sentence")
+    if re.search(r"[.!?]\s+[A-Z\"']", lesson):
+        raise ValueError("lesson must be one sentence, not several")
     return text
 
 
